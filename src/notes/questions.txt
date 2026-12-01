@@ -10,7 +10,13 @@ THIS HAS BOTH CODING AND DESIGN QUESTIONS:
         2. There was a bug that you didn't catch; you traverse the code string char by char. If the character is a number, you have to find the full number.
 2. The behavioral questions are here: https://github.com/gany-c/DataStructures/blob/master/src/notes/BehavioralQuestions.txt
 
+Feedback (After clearing the Thirai):
 
+1. You communicate well
+2. You did not ask clarifying questions - (even though you intended, write down examples first)
+3. You didn't track variables while verifying.
+
+The next round standards will be higher (for behavioral too)
 
 
 --------- Un America prayana niruvanathin Thai niruvanam ------
