@@ -8,6 +8,7 @@ THIS HAS BOTH CODING AND DESIGN QUESTIONS:
     2. Code Checker - i18n == internationalization, f6k == facebook.
         1. Got the overall idea right, created a recursive function .
         2. There was a bug that you didn't catch; you traverse the code string char by char. If the character is a number, you have to find the full number.
+2. The behavioral questions are here: https://github.com/gany-c/DataStructures/blob/master/src/notes/BehavioralQuestions.txt
 
 
 
