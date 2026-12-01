@@ -13,7 +13,13 @@
         3. Barrier - Aren't the above barriers?
             1. The utterance id migration in Alexa, you started with the problem.. but didn't know how to complete it..i.e. what was the solution to date and device not being available after migration?
 
+CLEARED IT - Feedback:
 
+1. It could have been better, your examples were very generic
+2. Give more outcomes and Impact
+3. There will be something called AI Behavioral Interview, it will cover the following:
+3.1. AI driven impact, Continuous AI Learning, Partnering i.e. with humans - Conflict resolution, Embrace Ambiguity, Safe and Ethical use of AI. 
+3.2. Use the STAR method for all the above
 
 
 =================================================================
