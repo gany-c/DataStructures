@@ -332,7 +332,9 @@ I wanted to remove the pandas dependency from the model so the entire applicatio
 
 #### Action
 
-I used generative AI to understand the statistical logic in the legacy model, including how it calculated the interquartile range and removed outliers. That helped me get up to speed quickly and translate the Python and pandas logic into PySpark faster. I integrated the translated model and verified its behavior by comparing the new job's outputs with those of the previous implementation.
+1. I used generative AI to understand the statistical logic in the legacy model, including how it calculated the interquartile range and removed outliers.
+2. That helped me get up to speed quickly and translate the Python and pandas logic into PySpark faster.
+3. I integrated the translated model and verified its behavior by comparing the new job's outputs with those of the previous implementation.
 
 #### Result
 
@@ -356,5 +358,6 @@ I studied Amazon Bedrock and LangGraph, documented the framework comparison, and
 
 ### Result
 
-The exercise gave us a practical test for when to use an agent. An agent uses AI to orchestrate tools and decide what to do next in pursuit of a goal. An AI-enabled service can use a model for a specific step while the application controls the workflow. I also came away with a framework choice I could explain to the team. Bedrock fit projects already built on AWS, while LangGraph could be used across other architectures.
+1. The exercise gave us a practical test for when to use an agent. An agent uses AI to orchestrate tools and decide what to do next in pursuit of a goal. An AI-enabled service can use a model for a specific step while the application controls the workflow.
+2. I also came away with a framework choice I could explain to the team. Bedrock fit projects already built on AWS, while LangGraph could be used across other architectures.
 
