@@ -158,25 +158,23 @@ This experience taught me to evaluate architectural decisions not only in terms 
 
 ---
 
-## 4. Dealing with Underestimated Projects
-
-**TODO: Specific project example pending.**
+## 4. Dealing with Underestimated Projects — Closing Summary at Intuit
 
 ### Situation
 
-TODO
+At Intuit, we missed our original delivery target for Closing Summary. During integration, junior developers on the team were still working through which functionality belonged in the shared library, which belonged in the calling components, and how to write tests for both.
 
 ### Task
 
-TODO
+I needed to get the integration back on track and help the developers finish the remaining work.
 
 ### Action
 
-TODO
+I set up additional war-room sessions so we could work through the blockers together. I gave hands-on guidance on where to put specific pieces of functionality and what each set of tests should cover. I also stepped in to get the shared library publishing artifacts and rewrote the service integration where needed.
 
 ### Result
 
-TODO
+We resolved the integration issues within one additional week. The experience taught me to make component ownership and test expectations explicit earlier, especially when several developers are working across a shared library and its callers.
 
 ---
 
@@ -302,45 +300,61 @@ It also highlighted the distinction between what is technically possible with AI
 
 ---
 
-## 7. AI-Driven Impact
+## 7. AI-Driven Impact / AI-Enabled Development
 
-**TODO: Specific project example pending.**
+### Example 1 — Metrics Query Similarity at Intuit
 
-### Situation
+#### Situation
 
-TODO
+At Intuit’s Global Excellence Day, an internal hack day, we explored how to understand overlap across the dashboards and pre-built SQL queries used by analysts.
 
-### Task
+#### Task
 
-TODO
+I wanted to build a prototype that could surface queries with similar business intent even when the SQL was written differently.
 
-### Action
+#### Action
 
-TODO
+I built a pipeline that parsed the SQL and used generative AI to describe what each query was doing. I generated embeddings from those descriptions, scored their similarity, and visualized the results in a heat map so people could inspect clusters and individual matches.
 
-### Result
+#### Result
 
-TODO
+The prototype gave us a view of how much the existing dashboards and pre-built queries overlapped. It made it easier to spot candidates for closer review and gave us a concrete way to assess the state of the analytics assets analysts were already using.
+
+### Example 2 — AI-Assisted PySpark Migration at Walmart
+
+#### Situation
+
+At Walmart, we inherited a legacy Apparel Markdown job written in Python and scheduled through Airflow. We first moved it to a cluster that ran both Python and PySpark. Most of the application ran in PySpark, while the model still used pandas through `applyInPandas()`.
+
+#### Task
+
+I wanted to remove the pandas dependency from the model so the entire application could run in PySpark while preserving the job's outputs.
+
+#### Action
+
+I used generative AI to understand the statistical logic in the legacy model, including how it calculated the interquartile range and removed outliers. That helped me get up to speed quickly and translate the Python and pandas logic into PySpark faster. I integrated the translated model and verified its behavior by comparing the new job's outputs with those of the previous implementation.
+
+#### Result
+
+The full application ran on a PySpark cluster, and **job runtime dropped by 60%**.
 
 ---
 
-## 8. Continuous AI Learning
-
-**TODO: Specific project example pending.**
+## 8. Continuous AI Learning — Evaluating Agentic AI at Intuit
 
 ### Situation
 
-TODO
+At Intuit, our team was exploring agentic AI and wanted to understand where an agent would be useful and which frameworks would fit our projects.
 
 ### Task
 
-TODO
+I wanted to test those ideas hands-on and give the team a practical basis for choosing an approach.
 
 ### Action
 
-TODO
+I studied Amazon Bedrock and LangGraph, documented the framework comparison, and built a Bedrock prototype backed by three mock Lambda functions. I demoed it to the team and helped a teammate with their own agent setup.
 
 ### Result
 
-TODO
+The exercise gave us a practical test for when to use an agent. An agent uses AI to orchestrate tools and decide what to do next in pursuit of a goal. An AI-enabled service can use a model for a specific step while the application controls the workflow. I also came away with a framework choice I could explain to the team. Bedrock fit projects already built on AWS, while LangGraph could be used across other architectures.
 
