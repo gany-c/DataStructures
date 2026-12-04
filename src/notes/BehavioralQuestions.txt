@@ -22,48 +22,325 @@ CLEARED IT - Feedback:
 3.2. Use the STAR method for all the above
 
 
-=================================================================
 
-1. When have you gone above and beyond your job for the Customer
+# Mukanool Nerkaanal — Behavioral Interview Scenarios
 
---- When I was building my DFM system. I built an automated reported system for the ingestion process.
---- When feeds came from the upstream catalog system, they were missing certain fields. This was causing problems for 
-	downstream clients.
---- Team was responding with queries and localhost scripts after problems were reported.
---- I aggregated and automated the process of verification. 
-    This highlighted the problem that the customer was facing and reports were going to everyone.
---- It compelled the upstream folks to solve the problem.
+## 1. Going Above and Beyond for the Customer — Walmart DFM
 
-2. Example of Championing Customer viewpoint
+### Situation
 
---- India DFM team
---- They were building a services oriented version of the same application 
---- They needed all the data and were making us send giant feeds to them, breaking the underlying result set
---- I told them that they could consume the same input as us, instead of consuming our output.
---- Advantage in terms of 1. points of failure, 2. Saving data ingestion time. 3. Direct interaction with upstream for data
+At Walmart, I was building the Data Feed Manager (DFM), a system responsible for distributing product catalog data to Affiliate Marketing teams.
 
-3. Example of Disagreed, but committed after the collective decision?
+These teams worked directly with advertisers and used our data to construct advertisements.
 
---- Trending page scheduler, infinite scroll
---- small amount of data, read only and common to all users
---- My solution, use RDBMS.. Keep polling the DB from the web layer 
------- and then serve all requests directly from the web layer
---- built hackday prototype - OMS DB dashboard, was a sensitive DB, so hit it with just 1 call every 30 secs
---- poor man's caching.
+We had recurring data quality issues where feeds received from the upstream catalog system were missing certain fields. This affected the downstream teams' ability to construct advertisements.
 
---- Others wanted Cassandra, said it had inbuilt caching 
---- When the decision was made, I was happy about learing Cassandra, will be useful for downstream.
+We were receiving approximately one or two such incidents every week.
 
-4. How do you deal with underestimated projects?
+### Task
 
---- Understand the customer requirements
---- Identify the Minimum viable product and deliver it first
---- Then keep evolving and delivering value
+Although my primary responsibility was building the DFM system, I recognized that our approach to handling these incidents was reactive and was diverting engineering resources towards recurring support activities.
 
-5. Junior Developer vs Senior Developer 
+I wanted to improve the customer experience while reducing the operational burden on our engineering team.
 
---- Building the right solution (Senior) vs Just addressing it as a Technical Problem (Senior)
---- Senior should ask the right questions when presented with an ambiguous problem 
-    and build the solution for the right requirements.
+### Action
 
-     	
+- Whenever customers reported an issue, engineers would manually execute queries and local scripts to investigate the problem.
+- I identified the common verification activities, consolidated them and built an automated data verification and reporting system.
+- The reports were distributed to relevant stakeholders, including the upstream catalog teams.
+- This made recurring data quality issues visible without requiring downstream customers to repeatedly report them.
+- Instead of continuing to address individual symptoms, I used automation and data transparency to drive resolution of the underlying problem.
+
+### Result
+
+- The automated reports drove the upstream catalog team to address the underlying data quality issues.
+- Customer complaints decreased.
+- The recurring support burden on our engineers was reduced.
+- Engineers were able to spend more time on engineering and product development activities instead of support tasks.
+
+By going beyond my immediate responsibility of building the DFM system, I improved the experience of both our downstream customers and our engineering team.
+
+---
+
+## 2. Championing the Customer Viewpoint — India DFM
+
+### Situation
+
+At Walmart, the India DFM team was building a service-oriented version of our existing Data Feed Manager application.
+
+Their proposed architecture required them to consume the output of our system.
+
+This involved transferring feeds that were several hundred megabytes in size and introduced an additional dependency between the two systems.
+
+Whenever problems occurred with these feeds, our team was brought in to investigate and resolve them.
+
+### Task
+
+Rather than repeatedly addressing individual feed-related issues, I wanted to identify a sustainable solution that would better serve the India team's long-term requirements.
+
+### Action
+
+I examined their underlying data requirements and proposed that they consume the same upstream catalog data that our system consumed, rather than depending on our processed output.
+
+I explained three potential benefits:
+
+1. Reducing the number of points of failure.
+2. Reducing data ingestion time by eliminating an intermediate processing stage.
+3. Giving the India team direct ownership of its upstream data dependencies.
+
+However, the team did not actively pursue the proposed long-term solution and would return whenever another feed-related issue occurred.
+
+I continued to advocate for addressing the architectural dependency rather than repeatedly treating its symptoms.
+
+As the discussions progressed, managers and directors from the teams became involved.
+
+### Result
+
+- Eventually, the recurring complaints stopped.
+- The operational support burden on our team was reduced.
+- I did not have visibility into whether the India team ultimately implemented the proposed architecture.
+
+Therefore, I cannot attribute the reduction in support incidents to the implementation of my proposed solution.
+
+---
+
+## 3. Disagree and Commit — Cassandra at Walmart
+
+### Situation
+
+In 2012, at Walmart, we were building a trending page with infinite scrolling.
+
+The application needed to serve a relatively small, read-only dataset that was common across users.
+
+There was a disagreement within the team about the appropriate storage and caching architecture.
+
+### Task
+
+My objective was to ensure that we selected an architecture that met the application's performance requirements without introducing unnecessary complexity.
+
+### Action
+
+I proposed using a relational database with lightweight application-layer caching.
+
+Since the dataset was relatively small and common across users, the application servers could periodically retrieve the data and serve subsequent requests directly from memory.
+
+I had already demonstrated a similar approach during a hackathon, where I built a dashboard for a sensitive Order Management System database.
+
+The dashboard queried the database only once every 30 seconds, thereby limiting the load on the underlying system.
+
+Other team members preferred Cassandra because of its caching capabilities.
+
+There was also a broader organizational movement towards NoSQL technologies as Walmart's data volumes were growing and relational databases were becoming insufficient for some workloads.
+
+Although I believed my proposed solution was sufficient for the immediate requirements, I understood the broader organizational rationale.
+
+Once the collective decision was made, I fully committed to implementing the Cassandra-based architecture.
+
+My individual contributions included:
+
+- Deploying Cassandra databases and clusters.
+- Designing the Cassandra data model.
+- Building the application servers.
+- Learning the technology and applying it to the project.
+
+### Result
+
+- Successfully launched the trending page.
+- The trending page accounted for approximately 7% of Walmart.com's homepage traffic in 2012.
+- I subsequently applied my Cassandra knowledge to several other projects.
+- I helped other engineers learn Cassandra in subsequent projects.
+
+In retrospect, I believe the collective decision was reasonable.
+
+While my original proposal addressed the immediate technical requirements, the selected approach also aligned with the organization's longer-term technology direction.
+
+This experience taught me to evaluate architectural decisions not only in terms of the immediate problem but also in terms of broader organizational objectives.
+
+---
+
+## 4. Dealing with Underestimated Projects
+
+**TODO: Specific project example pending.**
+
+### Situation
+
+TODO
+
+### Task
+
+TODO
+
+### Action
+
+TODO
+
+### Result
+
+TODO
+
+---
+
+## 5. Embracing Ambiguity / Safe and Ethical AI — Alexa Utterance ID Migration
+
+### Situation
+
+In 2019, at Amazon Alexa, there was an initiative to remove personally identifiable information (PII) from utterance identifiers across terabytes of stored Alexa utterance data.
+
+Historically, certain metadata, including date and device-related information, was embedded within the utterance ID string as prefixes and suffixes.
+
+Downstream analytical applications could extract this information by parsing the identifier.
+
+Removing this information from the identifier was important from a privacy perspective, but it introduced a significant technical challenge for downstream analytical workflows.
+
+For example, an analytical application might need to retrieve:
+
+- English-language utterances.
+- From female speakers.
+- Using Echo Dot devices.
+- During a particular month.
+
+After the migration, some of the metadata required for such queries would no longer be directly accessible from the identifier.
+
+### Task
+
+My responsibility was to investigate the impact of this change on our applications and identify alternatives that would preserve analytical capabilities without compromising the privacy objective of the migration.
+
+### Action
+
+I surveyed the existing codebase to identify dependencies on metadata embedded within utterance identifiers.
+
+I explored several alternative approaches:
+
+1. Providing a service API through which applications could retrieve the required metadata.
+2. Providing a cache or database that supported efficient metadata lookups.
+3. Modifying invoking APIs to pass the required metadata as additional parameters.
+
+I approached other teams with these alternatives and explored how the required information could be made available without reintroducing sensitive information into the identifiers.
+
+The challenge involved balancing:
+
+- Data privacy requirements.
+- Analytical functionality.
+- Performance.
+- Cross-team dependencies.
+- Terabytes of existing data.
+
+### Result
+
+Although I investigated the dependencies and proposed multiple technical alternatives, the issue did not reach an implemented resolution during my involvement.
+
+To the best of my recollection, the initiative was eventually shelved.
+
+My contribution was identifying the technical implications of the migration and exploring potential alternatives that respected the underlying privacy requirements.
+
+---
+
+## 6. Disagree and Commit — BPAA at Intuit
+
+### Situation
+
+At Intuit, we were building a Business Process Analytics Assistant (BPAA), intended to enable customers to automate the generation of recurring business reports.
+
+The original vision was that customers could provide:
+
+- A report template.
+- A data source.
+- A schedule.
+
+The application would then automatically generate and deliver the reports.
+
+A key component of the proposed solution was using Generative AI to generate the necessary data queries based on:
+
+- The report template.
+- The data schema.
+- Data descriptions.
+
+However, our experiments demonstrated that the GenAI approach was not reliably generating correct queries.
+
+### Task
+
+We needed to decide how to proceed given the limitations identified during experimentation.
+
+I wanted to ensure that the revised solution continued to deliver meaningful customer value rather than simply delivering a reduced version of the original product.
+
+### Action
+
+Other team members proposed simplifying the requirements.
+
+Under the revised approach, customers would provide:
+
+- A template containing explicit data placeholders.
+- Input data that was already structured to match the template.
+
+I questioned whether this approach provided sufficient customer value, because it transferred much of the original complexity back to the customer.
+
+To demonstrate my concern, I built a prototype using approximately 35 lines of generic, non-GenAI code that reproduced the core functionality of the simplified application.
+
+I proposed presenting our experimental findings to leadership and either:
+
+1. Redirecting our engineering efforts towards a more impactful project.
+2. Providing the simplified functionality as a reusable library.
+
+However, I also recognized that technical simplicity alone did not establish whether the product had customer value.
+
+I spoke directly with our pilot customers to understand their perspective.
+
+They indicated that they were still willing to provide the required templates and template-specific data and use the application.
+
+Based on that customer feedback, I accepted the team's decision to continue with the revised product.
+
+### Result
+
+- The application was used by the pilot customers.
+- Adoption did not extend beyond the pilot customer group.
+- My original concerns about broader customer value remained.
+- However, the discussions with pilot customers demonstrated that the simplified solution still had some perceived value.
+
+The experience reinforced the importance of validating technical assumptions through direct customer engagement.
+
+It also highlighted the distinction between what is technically possible with AI, what actually requires AI and what delivers meaningful business value.
+
+---
+
+## 7. AI-Driven Impact
+
+**TODO: Specific project example pending.**
+
+### Situation
+
+TODO
+
+### Task
+
+TODO
+
+### Action
+
+TODO
+
+### Result
+
+TODO
+
+---
+
+## 8. Continuous AI Learning
+
+**TODO: Specific project example pending.**
+
+### Situation
+
+TODO
+
+### Task
+
+TODO
+
+### Action
+
+TODO
+
+### Result
+
+TODO
+
