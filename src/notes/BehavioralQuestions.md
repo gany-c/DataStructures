@@ -128,7 +128,7 @@ I proposed using a relational database with lightweight application-layer cachin
 
 Since the dataset was relatively small and common across users, the application servers could periodically retrieve the data and serve subsequent requests directly from memory.
 
-I had already demonstrated a similar approach during a hackathon, where I built a dashboard for a sensitive Order Management System database.
+I had already demonstrated a similar approach during a hackathon, where I built an analytics dashboard for the Order Management System.
 
 The dashboard queried the database only once every 30 seconds, thereby limiting the load on the underlying system.
 
