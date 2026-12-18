@@ -33,9 +33,9 @@ At Walmart, I was building the Data Feed Manager (DFM), a system responsible for
 
 These teams worked directly with advertisers and used our data to construct advertisements.
 
-We had recurring data quality issues where feeds received from the upstream catalog system were missing certain fields. This affected the downstream teams' ability to construct advertisements.
+We had recurring data quality issues where marketing teams received feeds missing certain fields, which had to be bubbled up to the upstream catalog system. This affected the downstream teams' ability to construct advertisements.
 
-We were receiving approximately one or two such incidents every week.
+We were receiving approximately one or two such incidents every week; we became as pass through system for tickets.
 
 ### Task
 
@@ -45,16 +45,16 @@ I wanted to improve the customer experience while reducing the operational burde
 
 ### Action
 
-- Whenever customers reported an issue, engineers would manually execute queries and local scripts to investigate the problem.
-- I identified the common verification activities, consolidated them and built an automated data verification and reporting system.
-- The reports were distributed to relevant stakeholders, including the upstream catalog teams.
-- This made recurring data quality issues visible without requiring downstream customers to repeatedly report them.
+- Whenever customers reported an issue, DFM engineers would manually execute queries and local scripts to investigate the problem and pass them on to the catalog system.
+- I identified the common verification activities, consolidated them and built an automated data verification and reporting system. 
+- This reports would run at the point of data loading; So data errors would be identified earlier and distributed to relevant stakeholders, including the upstream catalog team.
+- This made recurring data quality issues visible ahead of time without requiring downstream customers to repeatedly report them.
 - Instead of continuing to address individual symptoms, I used automation and data transparency to drive resolution of the underlying problem.
 
 ### Result
 
 - The automated reports drove the upstream catalog team to address the underlying data quality issues.
-- Customer complaints decreased.
+- Customer complaints decreased, and the same complaint was not repeated.
 - The recurring support burden on our engineers was reduced.
 - Engineers were able to spend more time on engineering and product development activities instead of support tasks.
 
@@ -68,11 +68,16 @@ By going beyond my immediate responsibility of building the DFM system, I improv
 
 At Walmart, the India DFM team was building a service-oriented version of our existing Data Feed Manager application.
 
-Their proposed architecture required them to consume the output of our system.
+Their proposed architecture required them to consume the output of our system, i.e. a feed which was used to load their database.
 
-This involved transferring feeds that were several hundred megabytes in size and introduced an additional dependency between the two systems.
+This resulted in generating feeds that were several hundred megabytes in size; i.e. entire DFM database.
 
-Whenever problems occurred with these feeds, our team was brought in to investigate and resolve them.
+This introduced an additional computational burden on the DFM system and was causing delays.
+
+Whenever problems occurred with these feeds, our team was brought in to investigate and resolve them:
+
+1. Large feeds timed out
+2. They broke the underlying result set of the Oracle DB.
 
 ### Task
 
@@ -96,11 +101,10 @@ As the discussions progressed, managers and directors from the teams became invo
 
 ### Result
 
-- Eventually, the recurring complaints stopped.
+- Eventually, my architecture was adopted - The common data cleaning and processing parts were exposed as libraries.
 - The operational support burden on our team was reduced.
-- I did not have visibility into whether the India team ultimately implemented the proposed architecture.
 
-Therefore, I cannot attribute the reduction in support incidents to the implementation of my proposed solution.
+Therefore, I got my customer a reduction in support incidents and a more robust architecture.
 
 ---
 
