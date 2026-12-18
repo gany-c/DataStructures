@@ -196,7 +196,7 @@ Downstream analytical applications could extract this information by parsing the
 
 Removing this information from the identifier was important from a privacy perspective, but it introduced a significant technical challenge for downstream analytical workflows.
 
-For example, an analytical application might need to retrieve:
+For example, an analytical application might need to retrieve utterances based on the following conditions:
 
 - English-language utterances.
 - From female speakers.
@@ -231,11 +231,9 @@ The challenge involved balancing:
 
 ### Result
 
-Although I investigated the dependencies and proposed multiple technical alternatives, the issue did not reach an implemented resolution during my involvement.
+My contribution was identifying the technical implications of the migration and exploring potential alternatives that respected the underlying privacy requirements. This led to a larger architectural discussion and the initiative was eventually shelved
 
-To the best of my recollection, the initiative was eventually shelved.
-
-My contribution was identifying the technical implications of the migration and exploring potential alternatives that respected the underlying privacy requirements.
+We continued with the original style of utterance ids.
 
 ---
 
