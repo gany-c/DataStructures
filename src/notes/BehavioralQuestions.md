@@ -360,6 +360,26 @@ I wanted to test those ideas hands-on and give the team a practical basis for ch
 
 I studied Amazon Bedrock and LangGraph, documented the framework comparison, and built a Bedrock prototype backed by three mock Lambda functions. I demoed it to the team and helped a teammate with their own agent setup.
 
+## 9. Behavioral Interview — What Project Are You Most Proud Of?
+
+### Closing Summary — QuickBooks Online (Intuit)
+
+1. **End-to-End Ownership:** Built the solution end to end, from architectural design and data modeling to insight generation, API development and production deployment.
+
+2. **Technical Complexity:** Delivered computationally intensive financial insights in near real time, within a stringent 4-second SLA, despite downstream service dependencies and large transaction volumes.
+
+3. **Performance Optimization:** Made significant contributions to incremental computation and parallelization, particularly by enabling independent downstream service calls to execute concurrently.
+
+4. **Product Innovation:** Went beyond the original requirements and proposed Conversational Closing Summary, enabling customers to ask GenAI-powered follow-up questions about their financial insights.
+
+5. **Expanding Adoption:** Identified additional consumers for the service, particularly the Reporting Page, where project-specific insights could provide value beyond the original Project Management Agent.
+
+6. **Measurable Customer Impact:** Increased customer engagement by 150%. Since QuickBooks is a subscription-based product, incremental revenue is difficult to attribute directly to an individual feature, making engagement an important indicator of customer value.
+
+### Closing Statement
+
+What makes me particularly proud of this project is that my contributions were not confined to engineering execution. I contributed across architecture, performance optimization, product innovation, identifying new use cases and delivering measurable customer impact.
+
 ### Result
 
 1. The exercise gave us a practical test for when to use an agent. An agent uses AI to orchestrate tools and decide what to do next in pursuit of a goal. An AI-enabled service can use a model for a specific step while the application controls the workflow.
