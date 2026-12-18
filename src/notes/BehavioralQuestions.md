@@ -166,15 +166,17 @@ This experience taught me to evaluate architectural decisions not only in terms 
 
 ### Situation
 
-At Intuit, we missed our original delivery target for Closing Summary. During integration, junior developers on the team were still working through which functionality belonged in the shared library, which belonged in the calling components, and how to write tests for both.
+At Intuit, we missed our original delivery target for Closing Summary. 
+
+The primary blocker was a shared library which was to be used invoked by both the Rest API and the Offline batch job. The junior developers on the team had misunderstood the library's charter and put functionality that belonged in the calling components inside the library;  the unit tests were also misaligned.
 
 ### Task
 
-I needed to get the integration back on track and help the developers finish the remaining work.
+I needed to get the development and integration back on track and help the developers finish the remaining work.
 
 ### Action
 
-I set up additional war-room sessions so we could work through the blockers together. I gave hands-on guidance on where to put specific pieces of functionality and what each set of tests should cover. I also stepped in to get the shared library publishing artifacts and rewrote the service integration where needed.
+I set up  war-room sessions so that the team could work through the blockers together. I gave hands-on guidance on where to put specific pieces of functionality and what each set of tests should cover. I also stepped in to get the shared library publishing artifacts and rewrote the service integration where needed.
 
 ### Result
 
