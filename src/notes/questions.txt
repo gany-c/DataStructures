@@ -4,15 +4,12 @@ THIS HAS BOTH CODING AND DESIGN QUESTIONS:
 
 given a set of unique words, where alphabets don't repeat within a word, find the subset which covers the most alphabets but has no duplicates.
 
-3 different approaches
+3 different approaches:
 
 1. Start with a set and keep adding as long as you don't encounter clashes - wrong, subsequent words may cover more alphabets e.g. Jan vs June (Totally broken - feedback)
 
 I think the interview structure didn't give you the chance to deeply think about the algorithm. The interviewer asked you to fix the helper functions first, and you consequently didn't look at your algorithm in detail
 
-Going forward -
-
-Think about the algorithm fully, review the examples properly - i.e. use test cases to analyze the data, not just fix helper implementations.
 ----
 2. verbally explained - at every clash, go down both paths, 1. don't add the new clashing word, 2. remove all clashing words and add new word, pick the max coverage option.
 E.g. your current set is ["ab", "cd"] and the next word is "bc", Then we proceed in directions by recursion:
@@ -27,6 +24,15 @@ pick the output that produces more coverage - most likely correct. I think the c
 3.3. above <n-1 list> + final word integration - if there is no alphabet overlap, add it to the list-so-far and return; else do a tie break between the final word - clashing words - which one covers more alphabets and surface that as the solution.
 
 3rd approach may not cover all combinations i.e. could be wrong.
+
+Going forward -
+
+You are given buggy helpers and an unimplemented core functionality; test cases for both.
+
+1. You can run the test cases and fix the helper bugs first - Use AI here
+2. But, you have think about the algorithm fully before implementation, 
+2.1. Converse with the AI about the algo
+2.2. review the testcase data properly, see if it matches with your implementation - then go ahead and implement.
 
 
 
