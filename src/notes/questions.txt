@@ -9,6 +9,10 @@ given a set of unique words, where alphabets don't repeat within a word, find th
 1. Start with a set and keep adding as long as you don't encounter clashes - wrong, subsequent words may cover more alphabets e.g. Jan vs June (Totally broken - feedback)
 
 I think the interview structure didn't give you the chance to deeply think about the algorithm. The interviewer asked you to fix the helper functions first, and you consequently didn't look at your algorithm in detail
+
+Going forward -
+
+Think about the algorithm fully, review the examples properly - i.e. use test cases to analyze the data, not just fix helper implementations.
 ----
 2. verbally explained - at every clash, go down both paths, 1. don't add the new clashing word, 2. remove all clashing words and add new word, pick the max coverage option.
 E.g. your current set is ["ab", "cd"] and the next word is "bc", Then we proceed in directions by recursion:
